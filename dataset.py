@@ -5,50 +5,7 @@ import torch
 import pandas as pd
 from torch.utils.data import DataLoader
 from torch_geometric.data import Batch
-
-
-class BridgeSynDataset(Dataset):
-    def __init__(self,  smiles1, smiles2, celllines, labels, drug2embedding_img, drug2embedding_umol):
-        self.labels = labels
-        self.length = len(self.labels)
-        self.smiles1 = smiles1
-        self.smiles2 = smiles2
-        self.celllines = celllines
-        self.drug2embedding_img = drug2embedding_img
-        self.drug2embedding_umol = drug2embedding_umol
-
-
-    def pack_emb(self, pro_seq_emb, max_len):
-        if pro_seq_emb.shape[0] < max_len:
-            pro_seq_emb = np.concatenate((pro_seq_emb, np.zeros(
-                (max_len-pro_seq_emb.shape[0], pro_seq_emb.shape[1]))), 0)
-        else:
-            pro_seq_emb = pro_seq_emb[:max_len, :]
-        return pro_seq_emb
-
-    def __getitem__(self, idx):
-        label = self.labels[idx]
-        cell_features = torch.FloatTensor(self.celllines[idx])
-        drug1_smiles = self.smiles1[idx]
-        drug2_smiles = self.smiles2[idx]
-
-        drug1_img = torch.FloatTensor(self.drug2embedding_img[drug1_smiles])
-        drug2_img = torch.FloatTensor(self.drug2embedding_img[drug2_smiles])
-
-
-        drug1_unimol = torch.FloatTensor(self.pack_emb(
-            self.drug2embedding_umol[self.smiles1[idx]], 64))
-        drug2_unimol = torch.FloatTensor(self.pack_emb(
-            self.drug2embedding_umol[self.smiles2[idx]], 64))
-
-        # print(drug1_img.size(), drug2_img.size())
-
-
-        return drug1_img, drug2_img, drug1_unimol, drug2_unimol, cell_features, torch.FloatTensor([label])
-
-    def __len__(self):
-        return self.length
-
+ 
 
 
 
