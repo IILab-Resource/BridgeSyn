@@ -1,1 +1,35 @@
 BridgeSyn Model
+
+
+
+
+## Installation
+
+1. Clone the package.
+```
+git clone  https://github.com/IILab-Resource/BridgeSyn.git
+cd  BridgeSyn
+```
+
+2. Create conda environment using `environment.yml` file.
+```
+conda env create -f environment.yml
+```
+
+## Data   
+
+Data of the two datasets   can be downloaded from the
+
+## Train  BrideSyn
+
+The training code for BrideSyn is available at cluster_trans_main.py
+
+
+
+##  License
+
+Both the code and the model weights are released under the [Modified MIT License](LICENSE).
+
+ 
+
+ 
