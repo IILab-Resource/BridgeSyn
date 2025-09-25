@@ -18,7 +18,7 @@ conda env create -f environment.yml
 
 ## Data   
 
-Data of the two datasets   can be downloaded from the
+Data of the two datasets   can be downloaded from the https://web.ugreen.cloud/web/#/share/248277096adf4dc5808c86739be5c5af 提取码：4W6P
 
 ## Train  BrideSyn
 
